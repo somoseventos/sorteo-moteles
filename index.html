@@ -8,7 +8,688 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --bg-dark: #0a0a0c;
+      --card-bg: #141418;
+      --input-bg: #1c1c22;
+      --border-subtle: rgba(212, 175, 55, 0.22);
+      --gold: #d4af37;
+      --gold-light: #f3d979;
+      --crimson: #9e1b32;
+      --crimson-hover: #b8223d;
+      --text-main: #f5f5f7;
+      --text-muted: #a1a1aa;
+      --error: #ff4d6d;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(158, 27, 50, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.12), transparent 40%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(10, 10, 12, 0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    .brand-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 30px 18px 60px;
+    }
+
+    /* Hero & Dos Sorteos */
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(158, 27, 50, 0.25);
+      border: 1px solid rgba(158, 27, 50, 0.6);
+      color: #ff8fa3;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.85rem, 4vw, 2.45rem);
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 570px;
+      margin: 0 auto 22px;
+    }
+
+    /* Tarjetas de los Dos Sorteos Oficiales */
+    .draws-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      text-align: left;
+      margin-top: 8px;
+    }
+
+    .draw-card {
+      background: linear-gradient(145deg, rgba(28, 28, 34, 0.95), rgba(18, 18, 22, 0.95));
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .draw-card.crimson-accent {
+      border-color: rgba(158, 27, 50, 0.55);
+      background: linear-gradient(145deg, rgba(42, 16, 22, 0.65), rgba(18, 18, 22, 0.95));
+    }
+
+    .draw-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .draw-card.crimson-accent .draw-icon {
+      background: rgba(158, 27, 50, 0.3);
+      color: #ff8fa3;
+    }
+
+    .draw-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .draw-info span {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+    }
+
+    .draw-card.crimson-accent .draw-info span {
+      color: #ff8fa3;
+    }
+
+    .draw-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .draw-info small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Tira de Beneficios */
+    .perks-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .perk-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #f3f4f6;
+    }
+
+    .perk-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Tarjeta Principal */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .form-section {
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .section-title svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    /* Grid de Selección de Moteles */
+    .motel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .motel-card {
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .motel-card input {
+      display: none;
+    }
+
+    .motel-content {
+      padding: 14px;
+      background: var(--input-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      height: 100%;
+      transition: all 0.2s ease;
+    }
+
+    .motel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .motel-header strong {
+      font-size: 0.92rem;
+      color: #fff;
+    }
+
+    .motel-badge {
+      background: var(--gold);
+      color: #000;
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .motel-content small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .motel-card input:checked + .motel-content {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Inputs */
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .mt-16 {
+      margin-top: 16px;
+    }
+
+    label, .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #e4e4e7;
+      margin-bottom: 7px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    select {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .phone-wrapper {
+      display: flex;
+      gap: 8px;
+    }
+
+    .phone-wrapper select {
+      width: 112px;
+      flex-shrink: 0;
+      padding: 12px 8px;
+    }
+
+    /* Opciones de Experiencia */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .option-card {
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .option-card input {
+      display: none;
+    }
+
+    .option-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      background: var(--input-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .option-content svg {
+      width: 18px;
+      height: 18px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .option-card input:checked + .option-content {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    /* Checkbox & Botón */
+    .checkbox-group {
+      margin-bottom: 22px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 400;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--gold);
+      width: 17px;
+      height: 17px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--crimson), #7a1225);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(158, 27, 50, 0.45);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--crimson-hover), #8f162c);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .error-msg {
+      display: none;
+      color: var(--error);
+      font-size: 0.78rem;
+      margin-top: 5px;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Pase VIP */
+    .ticket-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .success-icon {
+      display: inline-flex;
+      padding: 12px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      margin-bottom: 10px;
+    }
+
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .ticket-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    .ticket-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .vip-pass {
+      background: linear-gradient(145deg, #1b1b22, #101014);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .pass-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .pass-brand {
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      font-size: 0.82rem;
+      color: var(--gold);
+    }
+
+    .pass-badge {
+      background: var(--gold);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .pass-code-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .code-label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    #ticket-code {
+      font-size: 1.55rem;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+    }
+
+    .btn-icon {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      padding: 7px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .copy-feedback {
+      display: none;
+      font-size: 0.76rem;
+      color: var(--success);
+      margin-top: 4px;
+    }
+
+    .pass-details {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.88rem;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 6px;
+    }
+
+    .detail-row span {
+      color: var(--text-muted);
+    }
+
+    .highlight-row strong {
+      color: var(--gold-light);
+    }
+
+    /* Compartir */
+    .share-box {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .share-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .share-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .share-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-whatsapp, .btn-instagram {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+    }
+
+    .btn-instagram {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    }
+
+    /* Preguntas Frecuentes */
+    .faq-section {
+      margin-top: 32px;
+    }
+
+    .faq-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .faq-item summary {
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #f4f4f5;
+    }
+
+    .faq-item p {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 600px) {
+      .draws-grid, .perks-strip, .motel-grid, .grid-2, .options-grid, .share-buttons {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 20px 16px;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -22,32 +703,34 @@
   <main class="container">
     <!-- Encabezado Principal -->
     <section class="hero">
-      <span class="tag-pill">GRAN SORTEO MULTI-MOTEL</span>
+      <span class="tag-pill">DOBLE SORTEO EXCLUSIVO</span>
       <h1>Gana una Noche Romántica VIP en el Motel de tu Preferencia ✨</h1>
       <p class="subtitle">
-        Elige tu motel favorito de Quito, completa la encuesta en 30 segundos y participa por una estadía todo incluido con jacuzzi, decoración especial y cortesía de bienvenida.
+        Con un solo registro participas automáticamente en nuestros <strong>dos grandes sorteos especiales</strong> por una estadía todo incluido en Quito.
       </p>
 
-      <!-- Contador Regresivo -->
-      <div class="countdown-box" aria-label="Tiempo restante para el sorteo">
-        <div class="time-unit">
-          <span id="days">05</span>
-          <small>DÍAS</small>
+      <!-- Tarjetas de los 2 Sorteos -->
+      <div class="draws-grid" aria-label="Fechas de los dos sorteos">
+        <div class="draw-card">
+          <div class="draw-icon">
+            <i data-lucide="party-popper"></i>
+          </div>
+          <div class="draw-info">
+            <span>SORTEO #1</span>
+            <strong>Fiestas de Quito</strong>
+            <small>Edición especial celebrando a la Carita de Dios.</small>
+          </div>
         </div>
-        <span class="sep">:</span>
-        <div class="time-unit">
-          <span id="hours">14</span>
-          <small>HORAS</small>
-        </div>
-        <span class="sep">:</span>
-        <div class="time-unit">
-          <span id="minutes">38</span>
-          <small>MIN</small>
-        </div>
-        <span class="sep">:</span>
-        <div class="time-unit">
-          <span id="seconds">00</span>
-          <small>SEG</small>
+
+        <div class="draw-card crimson-accent">
+          <div class="draw-icon">
+            <i data-lucide="heart"></i>
+          </div>
+          <div class="draw-info">
+            <span>SORTEO #2</span>
+            <strong>14 de Febrero</strong>
+            <small>Especial Día del Amor y la Amistad.</small>
+          </div>
         </div>
       </div>
     </section>
@@ -273,7 +956,7 @@
         <div class="checkbox-group">
           <label class="checkbox-label">
             <input type="checkbox" id="terms" required />
-            <span>Confirmo que soy <strong>mayor de 18 años</strong> y acepto participar en el sorteo y recibir promociones VIP (incluyendo el registro técnico básico de envío).</span>
+            <span>Confirmo que soy <strong>mayor de 18 años</strong> y acepto participar en los sorteos de <strong>Fiestas de Quito</strong> y <strong>14 de Febrero</strong> (incluyendo el registro técnico básico de envío).</span>
           </label>
           <span class="error-msg" id="err-terms">Debes confirmar que eres mayor de 18 años.</span>
         </div>
@@ -292,13 +975,13 @@
           <i data-lucide="check-circle-2"></i>
         </div>
         <h2>¡Ya estás participando!</h2>
-        <p>Guarda una captura de tu Pase VIP oficial para reclamar tu noche en caso de ganar.</p>
+        <p>Tu pase es válido para los sorteos de <strong>Fiestas de Quito</strong> y <strong>14 de Febrero</strong>.</p>
       </div>
 
       <div class="vip-pass">
         <div class="pass-top">
           <span class="pass-brand">RUTA VIP MULTI-MOTEL</span>
-          <span class="pass-badge">PASE OFICIAL</span>
+          <span class="pass-badge">DOBLE SORTEO</span>
         </div>
 
         <div class="pass-code-box">
@@ -316,6 +999,10 @@
           <div class="detail-row highlight-row">
             <span>Motel Elegido:</span>
             <strong id="res-motel">-</strong>
+          </div>
+          <div class="detail-row">
+            <span>Sorteos Activos:</span>
+            <strong>Fiestas de Quito &amp; 14 Feb</strong>
           </div>
           <div class="detail-row">
             <span>Titular:</span>
@@ -354,16 +1041,16 @@
     <section class="faq-section">
       <h3>Preguntas Frecuentes</h3>
       <details class="faq-item">
-        <summary>¿Cómo funciona el premio en el motel elegido?</summary>
-        <p>Si resultas ganador, cubrimos el valor de una noche VIP en suite con jacuzzi en el motel que seleccionaste en tu pase, sujeto a disponibilidad de reserva.</p>
+        <summary>¿Cómo funcionan los dos sorteos?</summary>
+        <p>Con tu Pase VIP participas tanto en el sorteo especial por <strong>Fiestas de Quito</strong> como en el sorteo del <strong>14 de Febrero (Día del Amor y la Amistad)</strong>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué incluye el premio en el motel elegido?</summary>
+        <p>Cubrimos el valor de una noche VIP en suite con jacuzzi en el motel que seleccionaste en tu pase, sujeto a disponibilidad de reserva.</p>
       </details>
       <details class="faq-item">
         <summary>¿Tiene algún costo participar?</summary>
         <p>No, la inscripción es 100% gratuita. Solo debes ser mayor de 18 años y completar tus datos reales para contactarte.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Cómo y cuándo se anuncia al ganador?</summary>
-        <p>El sorteo se realiza en vivo al finalizar el contador y notificamos al ganador directamente por WhatsApp y correo electrónico.</p>
       </details>
     </section>
   </main>
@@ -372,6 +1059,226 @@
     <p>© 2026 Ruta VIP Nocturna • Quito, Ecuador. Exclusivo para mayores de 18 años.</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    lucide.createIcons();
+
+    // URL de tu endpoint en Formspree
+    const FORMSPREE_URL = "https://formspree.io/f/xvkknzoq";
+
+    // Mostrar/ocultar campo de texto cuando elige "Otro motel de Quito"
+    const motelRadios = document.querySelectorAll('input[name="motel"]');
+    const otherMotelBox = document.getElementById("other-motel-box");
+    const otherMotelInput = document.getElementById("other-motel-name");
+
+    motelRadios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        if (radio.value === "Otro" && radio.checked) {
+          otherMotelBox.classList.remove("hidden");
+          otherMotelInput.focus();
+        } else {
+          otherMotelBox.classList.add("hidden");
+          toggleError("err-other-motel", false);
+        }
+      });
+    });
+
+    function toggleError(id, show) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("visible", show);
+    }
+
+    function generateTicketCode() {
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      return `VIP-${randomNum}`;
+    }
+
+    // Captura interna de IP pública
+    async function getClientIP() {
+      try {
+        const res = await fetch("https://api.ipify.org?format=json");
+        if (!res.ok) return "No disponible";
+        const data = await res.json();
+        return data.ip || "No disponible";
+      } catch (err) {
+        return "No disponible";
+      }
+    }
+
+    const form = document.getElementById("raffle-form");
+    const formCard = document.getElementById("form-card");
+    const ticketCard = document.getElementById("ticket-card");
+    const submitBtn = document.getElementById("submit-btn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const motelRadio = document.querySelector('input[name="motel"]:checked');
+      const otherMotelVal = otherMotelInput.value.trim();
+      const fullname = document.getElementById("fullname").value.trim();
+      const countryCode = document.getElementById("country-code").value;
+      const whatsappRaw = document.getElementById("whatsapp").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const companion = document.getElementById("companion").value.trim();
+      const experienceInput = document.querySelector('input[name="experience"]:checked');
+      const preferredDay = document.getElementById("preferred-day").value;
+      const specialMonth = document.getElementById("special-month").value;
+      const termsChecked = document.getElementById("terms").checked;
+
+      let isValid = true;
+      let selectedMotel = "";
+
+      if (!motelRadio) {
+        toggleError("err-motel", true);
+        isValid = false;
+      } else {
+        toggleError("err-motel", false);
+        if (motelRadio.value === "Otro") {
+          if (otherMotelVal.length < 3) {
+            toggleError("err-other-motel", true);
+            isValid = false;
+          } else {
+            toggleError("err-other-motel", false);
+            selectedMotel = `Otro: ${otherMotelVal}`;
+          }
+        } else {
+          selectedMotel = motelRadio.value;
+        }
+      }
+
+      if (fullname.length < 3) {
+        toggleError("err-fullname", true);
+        isValid = false;
+      } else {
+        toggleError("err-fullname", false);
+      }
+
+      const phoneDigits = whatsappRaw.replace(/\D/g, "");
+      if (phoneDigits.length < 7) {
+        toggleError("err-whatsapp", true);
+        isValid = false;
+      } else {
+        toggleError("err-whatsapp", false);
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        toggleError("err-email", true);
+        isValid = false;
+      } else {
+        toggleError("err-email", false);
+      }
+
+      if (companion.length < 2) {
+        toggleError("err-companion", true);
+        isValid = false;
+      } else {
+        toggleError("err-companion", false);
+      }
+
+      if (!experienceInput) {
+        toggleError("err-experience", true);
+        isValid = false;
+      } else {
+        toggleError("err-experience", false);
+      }
+
+      if (!preferredDay) {
+        toggleError("err-day", true);
+        isValid = false;
+      } else {
+        toggleError("err-day", false);
+      }
+
+      if (!specialMonth) {
+        toggleError("err-month", true);
+        isValid = false;
+      } else {
+        toggleError("err-month", false);
+      }
+
+      if (!termsChecked) {
+        toggleError("err-terms", true);
+        isValid = false;
+      } else {
+        toggleError("err-terms", false);
+      }
+
+      if (!isValid) return;
+
+      const ticketCode = generateTicketCode();
+      const fullWhatsapp = `${countryCode} ${whatsappRaw}`;
+      const experience = experienceInput.value;
+
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>ENVIANDO REGISTRO...</span>`;
+
+      try {
+        const clientIP = await getClientIP();
+
+        const response = await fetch(FORMSPREE_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            fecha: new Date().toLocaleString("es-EC"),
+            ticket: ticketCode,
+            sorteos: "Fiestas de Quito y 14 de Febrero",
+            motel_elegido: selectedMotel,
+            nombre_apellido: fullname,
+            whatsapp: fullWhatsapp,
+            correo: email,
+            acompanante: companion,
+            experiencia_favorita: experience,
+            dia_preferido: preferredDay,
+            mes_especial: specialMonth,
+            ip_cliente: clientIP,
+            mayor_18: termsChecked ? "Sí" : "No"
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error("Error al enviar a Formspree");
+        }
+
+        // Mostrar datos en el Pase VIP
+        document.getElementById("ticket-code").textContent = ticketCode;
+        document.getElementById("res-motel").textContent = selectedMotel;
+        document.getElementById("res-name").textContent = fullname;
+        document.getElementById("res-companion").textContent = companion;
+        document.getElementById("res-experience").textContent = experience;
+        document.getElementById("res-day-month").textContent = `${preferredDay} (${specialMonth})`;
+
+        const shareText = encodeURIComponent(
+          `✨ ¡Ya estoy participando en los sorteos de Fiestas de Quito y 14 de Febrero por una noche VIP en ${selectedMotel} (Pase: ${ticketCode})! 🔥 Participa tú también aquí: ${window.location.href}`
+        );
+        document.getElementById("wa-share-btn").href = `https://wa.me/?text=${shareText}`;
+
+        formCard.classList.add("hidden");
+        ticketCard.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (error) {
+        console.error("Error:", error);
+        alert("Hubo un problema al enviar tu registro. Por favor inténtalo nuevamente.");
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+        lucide.createIcons();
+      }
+    });
+
+    // Copiar código del ticket
+    document.getElementById("copy-btn").addEventListener("click", () => {
+      const code = document.getElementById("ticket-code").textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const feedback = document.getElementById("copy-feedback");
+        feedback.style.display = "block";
+        setTimeout(() => {
+          feedback.style.display = "none";
+        }, 2200);
+      });
+    });
+  </script>
 </body>
 </html>
