@@ -107,6 +107,7 @@
       margin: 0 auto 22px;
     }
 
+    /* Anuncio de Fechas de Sorteo (reemplaza al contador) */
     .draws-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -119,22 +120,23 @@
       background: linear-gradient(145deg, rgba(28, 28, 34, 0.95), rgba(18, 18, 22, 0.95));
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 15px 16px;
       display: flex;
       align-items: flex-start;
       gap: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
 
     .draw-card.crimson-accent {
-      border-color: rgba(158, 27, 50, 0.55);
-      background: linear-gradient(145deg, rgba(42, 16, 22, 0.65), rgba(18, 18, 22, 0.95));
+      border-color: rgba(158, 27, 50, 0.6);
+      background: linear-gradient(145deg, rgba(46, 16, 24, 0.75), rgba(18, 18, 22, 0.95));
     }
 
     .draw-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: rgba(212, 175, 55, 0.14);
+      background: rgba(212, 175, 55, 0.15);
       color: var(--gold);
       display: flex;
       align-items: center;
@@ -143,13 +145,13 @@
     }
 
     .draw-card.crimson-accent .draw-icon {
-      background: rgba(158, 27, 50, 0.3);
+      background: rgba(158, 27, 50, 0.32);
       color: #ff8fa3;
     }
 
     .draw-icon svg {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
     }
 
     .draw-info span {
@@ -168,7 +170,7 @@
 
     .draw-info strong {
       display: block;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       color: #ffffff;
       line-height: 1.25;
       margin-bottom: 3px;
@@ -176,9 +178,9 @@
 
     .draw-info small {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .perks-strip {
@@ -691,21 +693,22 @@
 
   <main class="container">
     <section class="hero">
-      <span class="tag-pill">DOBLE SORTEO EXCLUSIVO</span>
+      <span class="tag-pill">GRAN SORTEO MULTI-MOTEL</span>
       <h1>Gana una Noche Romántica VIP en el Motel de tu Preferencia ✨</h1>
       <p class="subtitle">
-        Con un solo registro participas automáticamente en nuestros <strong>dos grandes sorteos especiales</strong> por una estadía todo incluido en Quito.
+        Elige tu motel favorito de Quito, completa la encuesta en 30 segundos y participa por una estadía todo incluido con jacuzzi, decoración especial y cortesía de bienvenida.
       </p>
 
-      <div class="draws-grid" aria-label="Fechas de los dos sorteos">
+      <!-- Anuncio Oficial de Fechas (sin contador) -->
+      <div class="draws-grid" aria-label="Fechas oficiales de los sorteos">
         <div class="draw-card">
           <div class="draw-icon">
-            <i data-lucide="party-popper"></i>
+            <i data-lucide="calendar-check"></i>
           </div>
           <div class="draw-info">
-            <span>SORTEO #1</span>
-            <strong>Fiestas de Quito</strong>
-            <small>Edición especial celebrando a la Carita de Dios.</small>
+            <span>SORTEO OFICIAL</span>
+            <strong>6 de Diciembre • Fiestas de Quito</strong>
+            <small>Celebramos las fiestas de nuestra ciudad con una Noche VIP.</small>
           </div>
         </div>
 
@@ -714,9 +717,9 @@
             <i data-lucide="heart"></i>
           </div>
           <div class="draw-info">
-            <span>SORTEO #2</span>
-            <strong>14 de Febrero</strong>
-            <small>Especial Día del Amor y la Amistad.</small>
+            <span>PRÓXIMO SORTEO</span>
+            <strong>14 de Febrero • Amor y Amistad</strong>
+            <small>Tu registro también participa en el especial de San Valentín.</small>
           </div>
         </div>
       </div>
@@ -936,7 +939,7 @@
         <div class="checkbox-group">
           <label class="checkbox-label">
             <input type="checkbox" id="terms" required />
-            <span>Confirmo que soy <strong>mayor de 18 años</strong> y acepto participar en los sorteos de <strong>Fiestas de Quito</strong> y <strong>14 de Febrero</strong> (incluyendo el registro técnico básico de envío).</span>
+            <span>Confirmo que soy <strong>mayor de 18 años</strong> y acepto participar en el sorteo del <strong>6 de Diciembre (Fiestas de Quito)</strong> y el próximo sorteo del <strong>14 de Febrero (Amor y Amistad)</strong>.</span>
           </label>
           <span class="error-msg" id="err-terms">Debes confirmar que eres mayor de 18 años.</span>
         </div>
@@ -954,13 +957,13 @@
           <i data-lucide="check-circle-2"></i>
         </div>
         <h2>¡Ya estás participando!</h2>
-        <p>Tu pase es válido para los sorteos de <strong>Fiestas de Quito</strong> y <strong>14 de Febrero</strong>.</p>
+        <p>Tu pase es válido para el sorteo del <strong>6 de Diciembre (Fiestas de Quito)</strong> y el próximo sorteo del <strong>14 de Febrero</strong>.</p>
       </div>
 
       <div class="vip-pass">
         <div class="pass-top">
           <span class="pass-brand">RUTA VIP MULTI-MOTEL</span>
-          <span class="pass-badge">DOBLE SORTEO</span>
+          <span class="pass-badge">PASE OFICIAL</span>
         </div>
 
         <div class="pass-code-box">
@@ -980,8 +983,8 @@
             <strong id="res-motel">-</strong>
           </div>
           <div class="detail-row">
-            <span>Sorteos Activos:</span>
-            <strong>Fiestas de Quito &amp; 14 Feb</strong>
+            <span>Fechas de Sorteo:</span>
+            <strong>6 Dic (Quito) &amp; 14 Feb</strong>
           </div>
           <div class="detail-row">
             <span>Titular:</span>
@@ -1019,8 +1022,8 @@
     <section class="faq-section">
       <h3>Preguntas Frecuentes</h3>
       <details class="faq-item">
-        <summary>¿Cómo funcionan los dos sorteos?</summary>
-        <p>Con tu Pase VIP participas tanto en el sorteo especial por <strong>Fiestas de Quito</strong> como en el sorteo del <strong>14 de Febrero (Día del Amor y la Amistad)</strong>.</p>
+        <summary>¿Cuándo se realizan los sorteos?</summary>
+        <p>El sorteo oficial se realiza el <strong>6 de Diciembre por Fiestas de Quito</strong>, y el próximo sorteo especial será el <strong>14 de Febrero por el Día del Amor y la Amistad</strong>.</p>
       </details>
       <details class="faq-item">
         <summary>¿Qué incluye el premio en el motel elegido?</summary>
@@ -1200,7 +1203,7 @@
           body: JSON.stringify({
             fecha: new Date().toLocaleString("es-EC"),
             ticket: ticketCode,
-            sorteos: "Fiestas de Quito y 14 de Febrero",
+            sorteos: "6 de Diciembre (Fiestas de Quito) y 14 de Febrero (Amor y Amistad)",
             motel_elegido: selectedMotel,
             nombre_apellido: fullname,
             whatsapp: fullWhatsapp,
@@ -1226,7 +1229,7 @@
         document.getElementById("res-day-month").textContent = `${preferredDay} (${specialMonth})`;
 
         const shareText = encodeURIComponent(
-          `✨ ¡Ya estoy participando en los sorteos de Fiestas de Quito y 14 de Febrero por una noche VIP en ${selectedMotel} (Pase: ${ticketCode})! 🔥 Participa tú también aquí: ${window.location.href}`
+          `✨ ¡Ya estoy participando en el sorteo del 6 de Diciembre (Fiestas de Quito) y 14 de Febrero por una noche VIP en ${selectedMotel} (Pase: ${ticketCode})! 🔥 Participa tú también aquí: ${window.location.href}`
         );
         document.getElementById("wa-share-btn").href = `https://wa.me/?text=${shareText}`;
 
